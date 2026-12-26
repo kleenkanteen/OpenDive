@@ -87,7 +87,7 @@ It sends nothing to the model until you first type or speak. The price so far is
 | MiniMax `minimax/MiniMax-M3.1-Flash` | <img src="docs/check.svg" width="18" align="absmiddle" alt="yes"> slower | `setkey minimax` |
 | DeepSeek `deepseek/deepseek-flash` | sometimes misclicks | `setkey deepseek` |
 
-To switch, run its command as you ran `setkey` in the install steps (`login` needs no key). Then add a line such as `model anthropic/claude-haiku-5-5` to `~/.opendive/config` and reopen OpenDive.
+To switch, run its command as you ran `setkey` in the install steps (`login` needs no key). After `login chatgpt`, OpenDive selects `chatgpt/gpt-6.1-terra` with medium reasoning effort in `~/.opendive/config`. For other models, add a line such as `model anthropic/claude-haiku-5-5` to that file. Then reopen OpenDive.
 
 Any OpenAI-compatible server works too, such as Ollama, vLLM or LM Studio, with a model that takes images. For Ollama, add the lines `url http://localhost:11434/v1` and `model mimo-v2.6:9b`. The 9B models we tried often misclick, so use a larger one if you can. If the server needs a key, add a line `urlkey KEY`: your other keys are never sent to it.
 

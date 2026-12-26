@@ -48,9 +48,15 @@ func main() {
 		return
 	}
 	logins := filepath.Join(home, ".opendive", "login")
+	configPath := filepath.Join(home, ".opendive", "config")
 	if len(os.Args) > 2 && os.Args[1] == "login" {
 		if err := login(os.Args[2], logins); err != nil {
 			fail(err)
+		}
+		if os.Args[2] == "chatgpt" {
+			if err := configureChatGPT(configPath); err != nil {
+				fail(fmt.Errorf("logged in to ChatGPT but could not update %s: %w", configPath, err))
+			}
 		}
 		fmt.Fprintln(os.Stderr, "opendive: logged in to", os.Args[2])
 		return
@@ -67,7 +73,7 @@ func main() {
 	ctxCap := flag.Int("cap", 32000, "rebuild the context past this many tokens")
 	listenOn := flag.Bool("listen", true, "start with the microphone on")
 	words := flag.String("words", "", "comma-separated names and words that speech should expect")
-	configKey := config(filepath.Join(home, ".opendive", "config"))
+	configKey := config(configPath)
 	if len(os.Args) > 1 && os.Args[1] == "setkey" {
 		id := "openai"
 		if len(os.Args) > 2 {
